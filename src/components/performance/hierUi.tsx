@@ -368,6 +368,9 @@ export function preamble(model: HierModel, params: HierParams, title: string): s
 // ---------------------------------------------------------------------------
 
 const AXIS = { fontSize: 11, fill: '#55606c' };
+const MONTH_TICK = { fontSize: 10, fill: '#55606c' };
+/** Every month is labelled ("Nov"); the year is in the chart title and tooltip, so all 12 fit. */
+const shortMonth = (label: string) => String(label).split(' ')[0];
 const GRID = '#ece6db';
 const CURSOR = 'rgba(34,97,146,0.07)';
 const compact = (v: number) => new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(v);
@@ -413,7 +416,7 @@ export function MonthlyBarChart({ months, values, upTo, onSelect }: { months: st
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} margin={{ top: 22, right: 8, left: 0, bottom: 0 }} barCategoryGap="22%">
         <CartesianGrid stroke={GRID} vertical={false} />
-        <XAxis dataKey="label" tick={AXIS} tickLine={false} axisLine={{ stroke: GRID }} />
+        <XAxis dataKey="label" tick={MONTH_TICK} tickLine={false} axisLine={{ stroke: GRID }} interval={0} tickFormatter={shortMonth} />
         <YAxis tick={AXIS} tickLine={false} axisLine={false} tickFormatter={compact} width={52} />
         <Tooltip
           cursor={{ fill: CURSOR }}
@@ -451,7 +454,7 @@ export function MonthlyTrendChart({ months, values, upTo }: { months: string[]; 
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
         <CartesianGrid stroke={GRID} vertical={false} />
-        <XAxis dataKey="label" tick={AXIS} tickLine={false} axisLine={{ stroke: GRID }} />
+        <XAxis dataKey="label" tick={MONTH_TICK} tickLine={false} axisLine={{ stroke: GRID }} interval={0} tickFormatter={shortMonth} />
         <YAxis tick={AXIS} tickLine={false} axisLine={false} tickFormatter={compact} width={52} />
         <ReferenceLine y={avg} stroke="#55606c" strokeDasharray="4 4" label={{ value: `Average ${formatInrShort(avg)}`, position: 'insideTopRight', fontSize: 10, fill: '#55606c' }} />
         <Tooltip
