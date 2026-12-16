@@ -22,6 +22,8 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage').then((m) => ({ defa
 const PerformancePage = lazy(() => import('@/pages/performance/PerformancePage').then((m) => ({ default: m.PerformancePage })));
 const DrillPage = lazy(() => import('@/pages/performance/DrillPage').then((m) => ({ default: m.DrillPage })));
 const MonthlyReportPage = lazy(() => import('@/pages/performance/MonthlyReportPage').then((m) => ({ default: m.MonthlyReportPage })));
+const MonthsIndexPage = lazy(() => import('@/pages/months/MonthsIndexPage').then((m) => ({ default: m.MonthsIndexPage })));
+const MonthlySalesDashboard = lazy(() => import('@/pages/months/MonthlySalesDashboard').then((m) => ({ default: m.MonthlySalesDashboard })));
 const DepartmentPage = lazy(() => import('@/pages/DepartmentPage').then((m) => ({ default: m.DepartmentPage })));
 
 function PageFallback() {
@@ -30,10 +32,10 @@ function PageFallback() {
       <Skeleton className="h-8 w-64" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
-          <Skeleton key={i} className="h-32 rounded-2xl" />
+          <Skeleton key={i} className="h-32 rounded-xl" />
         ))}
       </div>
-      <Skeleton className="h-80 rounded-2xl" />
+      <Skeleton className="h-80 rounded-xl" />
     </div>
   );
 }
@@ -71,6 +73,8 @@ export default function App() {
         <Route index element={<HomeRedirect />} />
         <Route path="overview" element={page(<OverviewPage />)} />
         <Route path="dashboard" element={npp(<DashboardPage />)} />
+        <Route path="months" element={npp(<MonthsIndexPage />)} />
+        <Route path="months/:ym" element={npp(<MonthlySalesDashboard />)} />
         <Route path="performance" element={npp(<PerformancePage />)} />
         <Route path="performance/drill" element={npp(<DrillPage />)} />
         <Route path="performance/report" element={npp(<MonthlyReportPage />)} />

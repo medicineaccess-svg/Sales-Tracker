@@ -4,19 +4,19 @@ import { Check, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold ' +
+  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ' +
     'transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out ' +
-    'hover:-translate-y-px active:translate-y-0 active:scale-[0.97] ' +
+    'active:scale-[0.98] ' +
     'disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ' +
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transform-none',
   {
     variants: {
       variant: {
-        // Brand orange with dark ink text (8.9:1 contrast)
-        primary: 'bg-accent text-accent-ink shadow-sm hover:bg-accent-600 hover:shadow-accent',
-        secondary: 'bg-brand text-white shadow-sm hover:bg-sidebar-600 hover:shadow-lift',
-        outline: 'border border-line bg-card text-ink shadow-sm hover:border-accent/60 hover:bg-accent-50',
-        ghost: 'text-ink hover:bg-accent-50',
+        // Royal blue with white text (5.2:1 contrast)
+        primary: 'bg-accent text-accent-ink shadow-sm hover:bg-accent-600',
+        secondary: 'bg-navy text-white shadow-sm hover:bg-navy-700',
+        outline: 'border border-line bg-card text-ink shadow-sm hover:border-[#cbd5e1] hover:bg-surface',
+        ghost: 'text-ink hover:bg-surface',
         danger: 'bg-danger text-white shadow-sm hover:brightness-110',
         link: 'px-0 text-brand underline-offset-4 hover:translate-y-0 hover:underline',
       },

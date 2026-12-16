@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ClipboardList, Globe2, HeartPulse, IndianRupee, Pill, Plus, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { KpiCard } from '@/components/dashboard/KpiCard';
-import { ChartCard, MonthlyInrBars } from '@/components/dashboard/charts';
+import { ChartCard } from '@/components/dashboard/charts';
+import { MonthlyRevenueChart, fyMonthPoints } from '@/components/sales/monthly';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardHeader, PageHeader } from '@/components/ui/card';
 import { ErrorState, Skeleton } from '@/components/ui/feedback';
@@ -74,12 +75,16 @@ export function OverviewPage() {
       <div className="mt-6 grid gap-4 xl:grid-cols-3">
         <ChartCard
           className="xl:col-span-2"
-          title={`Monthly INR sales · ${fy}`}
-          description="Source-reported INR Value"
+          title={`Monthly revenue performance · ${fy}`}
+          description={
+            <>
+              Source-reported INR Value with month-on-month growth · <span className="font-medium text-brand">click a month to open its dashboard</span>
+            </>
+          }
           loading={isLoading}
           empty={!!data && !data.monthly.length}
         >
-          {data && <MonthlyInrBars monthly={data.monthly} />}
+          {data && <MonthlyRevenueChart points={fyMonthPoints(data.monthly, Number(fy.slice(3, 7)))} onSelect={(ym) => navigate(`/months/${ym}`)} />}
         </ChartCard>
 
         <Card>

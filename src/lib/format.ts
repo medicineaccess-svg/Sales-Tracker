@@ -10,20 +10,19 @@ export const CURRENCY_LABEL: Record<CurrencyBucket, string> = {
 
 /** Series colour per currency — fixed by entity, never by rank. */
 export const CURRENCY_COLOR: Record<CurrencyBucket, string> = {
-  USD: '#226192',
-  EUR: '#ef8557',
-  GBP: '#7652c7',
-  INR: '#1f9e86',
-  UNSPECIFIED: '#8f8a80',
+  USD: '#2563eb',
+  EUR: '#14b8a6',
+  GBP: '#8b5cf6',
+  INR: '#0b1739',
+  UNSPECIFIED: '#94a3b8',
 };
 
 /**
- * Brand-derived categorical order (#226192 blue, #EF8557 orange + accessible shades).
- * Validated: adjacent CVD ΔE ≥ 11.4, normal-vision ΔE ≥ 20.1 on the #FBFAF7 card surface.
- * Lighter slots sit below 3:1 contrast, so every chart ships tooltips and a data-table view.
+ * Enterprise categorical order: royal blue first, then teal, amber, violet, navy, pink, lime.
+ * Lighter slots sit below 3:1 contrast on white, so every chart ships tooltips and a data-table view.
  */
-export const SERIES = ['#226192', '#ef8557', '#7652c7', '#1f9e86', '#c98a00', '#5d9be0', '#b4532b'];
-export const SERIES_OTHER = '#8f8a80';
+export const SERIES = ['#2563eb', '#14b8a6', '#f59e0b', '#8b5cf6', '#0b1739', '#ec4899', '#84cc16'];
+export const SERIES_OTHER = '#94a3b8';
 
 export const CURRENCY_ORDER: CurrencyBucket[] = ['USD', 'EUR', 'GBP', 'INR', 'UNSPECIFIED'];
 

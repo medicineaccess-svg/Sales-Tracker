@@ -21,9 +21,9 @@ import { CURRENCY_COLOR, CURRENCY_LABEL, CURRENCY_ORDER, SERIES, SERIES_OTHER, f
 import type { CurrencyBucket, DashboardData, GroupTotals } from '@/types/database';
 import { cn } from '@/lib/utils';
 
-const AXIS = { fontSize: 11, fill: '#55606c' };
-const GRID = '#ece6db';
-const CURSOR = 'rgba(34,97,146,0.07)';
+const AXIS = { fontSize: 11, fill: '#64748b' };
+const GRID = '#edf1f7';
+const CURSOR = 'rgba(37,99,235,0.06)';
 
 // ---------------------------------------------------------------------------
 // Shared chrome
@@ -123,7 +123,7 @@ export function ChartCard({
 
 function TooltipBox({ title, rows }: { title: string; rows: { label: string; value: string; color?: string }[] }) {
   return (
-    <div className="rounded-xl border border-line bg-card/95 px-3 py-2 text-xs shadow-lift backdrop-blur">
+    <div className="rounded-lg border border-line bg-card px-3 py-2 text-xs shadow-lift">
       <p className="mb-1 font-semibold text-navy">{title}</p>
       {rows.map((r) => (
         <p key={r.label} className="flex items-center justify-between gap-4">
@@ -282,7 +282,7 @@ export function TrendLine({ monthly, metric }: { monthly: DashboardData['monthly
           tickFormatter={(v) => (metric === 'inr' ? formatInrShort(v).replace('₹', '') : formatNumber(v))}
         />
         <Tooltip
-          cursor={{ stroke: '#b9ae9c', strokeDasharray: '4 4' }}
+          cursor={{ stroke: '#94a3b8', strokeDasharray: '4 4' }}
           content={({ active, payload, label }) =>
             active && payload?.length ? (
               <TooltipBox
@@ -303,8 +303,8 @@ export function TrendLine({ monthly, metric }: { monthly: DashboardData['monthly
           stroke={color}
           strokeWidth={2.5}
           fill={`url(#trend-fill-${metric})`}
-          dot={{ r: 3.5, strokeWidth: 2, fill: '#fbfaf7', stroke: color }}
-          activeDot={{ r: 6, strokeWidth: 2, fill: '#ef8557', stroke: '#fbfaf7' }}
+          dot={{ r: 3.5, strokeWidth: 2, fill: '#ffffff', stroke: color }}
+          activeDot={{ r: 6, strokeWidth: 2, fill: '#2563eb', stroke: '#ffffff' }}
           animationDuration={900}
           animationEasing="ease-out"
         />
@@ -333,7 +333,18 @@ export function formatMetric(v: number, metric: BreakdownMetric) {
   return formatNumber(v);
 }
 
-export function BreakdownBars({ rows, metric, color = SERIES[0] }: { rows: GroupTotals[]; metric: BreakdownMetric; color?: string }) {
+export function BreakdownBars({
+  rows,
+  metric,
+  color = SERIES[0],
+  onSelect,
+}: {
+  rows: GroupTotals[];
+  metric: BreakdownMetric;
+  color?: string;
+  /** Clicking a bar opens the matching detail view. */
+  onSelect?: (key: string) => void;
+}) {
   const data = useMemo(
     () => [...rows].map((r) => ({ ...r, metric: Number(r[metric]) })).filter((r) => r.metric > 0).sort((a, b) => b.metric - a.metric),
     [rows, metric],
@@ -353,7 +364,7 @@ export function BreakdownBars({ rows, metric, color = SERIES[0] }: { rows: Group
         <YAxis
           type="category"
           dataKey="key"
-          tick={{ ...AXIS, fill: '#1e2a36' }}
+          tick={{ ...AXIS, fill: '#172033' }}
           tickLine={false}
           axisLine={false}
           width={140}
@@ -375,7 +386,16 @@ export function BreakdownBars({ rows, metric, color = SERIES[0] }: { rows: Group
           }
         />
         <Legend iconType="square" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="metric" name={METRIC_LABEL[metric]} fill={color} radius={[0, 6, 6, 0]} maxBarSize={22} animationDuration={700} />
+        <Bar
+          dataKey="metric"
+          name={METRIC_LABEL[metric]}
+          fill={color}
+          radius={[0, 4, 4, 0]}
+          maxBarSize={22}
+          animationDuration={600}
+          cursor={onSelect ? 'pointer' : undefined}
+          onClick={onSelect ? (d) => onSelect((d as unknown as { payload: { key: string } }).payload.key) : undefined}
+        />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -404,7 +424,7 @@ export function ContributionDonut({ rows, metric, maxSlices = 7 }: { rows: Group
       <div className="h-56 sm:h-full sm:w-1/2">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="88%" paddingAngle={1} stroke="#fbfaf7" strokeWidth={2} animationDuration={800} animationEasing="ease-out">
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="88%" paddingAngle={1} stroke="#ffffff" strokeWidth={2} animationDuration={800} animationEasing="ease-out">
               {data.map((d, i) => (
                 <Cell key={d.name} fill={d.name === 'Other' ? SERIES_OTHER : SERIES[i % SERIES.length]} />
               ))}

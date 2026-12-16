@@ -52,7 +52,7 @@ export function Modal({ open, onOpenChange, title, description, children, footer
                   'fixed z-50 flex flex-col bg-card shadow-lift focus:outline-none',
                   variant === 'right'
                     ? cn('inset-y-0 right-0 w-full', widths[size])
-                    : cn('left-1/2 top-1/2 max-h-[92vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl', widths[size]),
+                    : cn('left-1/2 top-1/2 max-h-[92vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl', widths[size]),
                 )}
               >
                 <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">

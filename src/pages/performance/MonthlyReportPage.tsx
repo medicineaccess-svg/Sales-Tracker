@@ -133,7 +133,7 @@ export function MonthlyReportPage() {
           <ErrorState message={friendlyError(error)} onRetry={() => refetch()} />
         </Card>
       ) : isLoading || !model || !d ? (
-        <Skeleton className="h-96 rounded-2xl" />
+        <Skeleton className="h-96 rounded-xl" />
       ) : (
         <>
           <div className="mb-4">

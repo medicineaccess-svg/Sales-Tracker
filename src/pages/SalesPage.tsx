@@ -185,7 +185,7 @@ export function SalesPage() {
           <label className="flex items-center gap-2 text-xs text-muted">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[#226192]"
+              className="h-4 w-4 accent-[#2563eb]"
               checked={!!filters.include_archived}
               onChange={(e) => update({ include_archived: e.target.checked || undefined })}
             />

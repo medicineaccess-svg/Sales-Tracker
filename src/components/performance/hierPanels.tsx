@@ -22,7 +22,7 @@ export function ManagerCards({
   upTo: string | null;
   hrefFor: (managerKey: string) => string;
 }) {
-  if (!tree.managers.length) return <p className="rounded-2xl border border-line/70 bg-card p-5 text-sm text-muted">No manager sales in this period.</p>;
+  if (!tree.managers.length) return <p className="rounded-xl border border-line/70 bg-card p-5 text-sm text-muted">No manager sales in this period.</p>;
   return (
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {tree.managers.map((m) => {
@@ -35,7 +35,7 @@ export function ManagerCards({
           <Link
             key={m.key}
             to={hrefFor(m.key)}
-            className="group rounded-2xl border border-line/70 bg-card p-4 shadow-card transition-[border-color,box-shadow] hover:border-accent/60 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-brand"
+            className="group rounded-xl border border-line/70 bg-card p-4 shadow-card transition-[border-color,box-shadow] hover:border-accent/60 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-brand"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2.5">
@@ -119,7 +119,7 @@ export function MonthlyPanel({
           <MonthlyTrendChart months={months} values={values} upTo={upTo} />
         </ChartCard>
       </div>
-      <div className="scroll-thin overflow-x-auto rounded-2xl border border-line/70 bg-card shadow-card">
+      <div className="scroll-thin overflow-x-auto rounded-xl border border-line/70 bg-card shadow-card">
         <table className="data-table w-full min-w-[640px] text-xs">
           <thead>
             <tr className="border-b border-line text-left text-muted">

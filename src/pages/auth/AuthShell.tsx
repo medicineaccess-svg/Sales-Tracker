@@ -23,7 +23,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
               transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
             />
             <motion.div
-              className="absolute right-24 top-40 h-40 w-40 rotate-12 rounded-3xl border border-accent/40"
+              className="absolute right-24 top-40 h-40 w-40 rotate-12 rounded-xl border border-accent/40"
               animate={{ rotate: [12, 20, 12] }}
               transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
             />
@@ -57,7 +57,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="w-full max-w-sm rounded-3xl border border-line/70 bg-card p-6 shadow-lift sm:p-8"
+          className="w-full max-w-sm rounded-xl border border-line/70 bg-card p-6 shadow-lift sm:p-8"
         >
           <div className="mb-8 lg:hidden">
             <Logo className="h-10" />

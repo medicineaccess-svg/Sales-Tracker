@@ -43,7 +43,7 @@ export function DepartmentPage() {
       <Card className="overflow-hidden">
         <div className="grid gap-8 p-8 md:grid-cols-[1fr_1.2fr]">
           <div>
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-50 text-brand">
               <Icon className="h-7 w-7" />
             </span>
             <h2 className="mt-4 text-lg font-semibold text-navy">This module is not active yet</h2>

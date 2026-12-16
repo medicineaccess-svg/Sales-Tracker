@@ -33,7 +33,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-12 text-center', className)}>
-      <div className="mb-3 rounded-2xl bg-accent-50 p-3 text-accent-700 shadow-sm">{icon ?? <Inbox className="h-6 w-6" aria-hidden />}</div>
+      <div className="mb-3 rounded-xl bg-accent-50 p-3 text-accent-700 shadow-sm">{icon ?? <Inbox className="h-6 w-6" aria-hidden />}</div>
       <p className="text-sm font-semibold text-ink">{title}</p>
       {description && <p className="mt-1 max-w-md text-sm text-muted">{description}</p>}
       {action && <div className="mt-4">{action}</div>}

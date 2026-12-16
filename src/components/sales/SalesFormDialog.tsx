@@ -155,7 +155,7 @@ export function SalesFormDialog({
               ))}
             </ul>
             <label className="mt-3 flex items-center gap-2 text-xs font-medium text-ink">
-              <input type="checkbox" className="h-4 w-4 accent-[#226192]" {...register('mark_reviewed')} />
+              <input type="checkbox" className="h-4 w-4 accent-[#2563eb]" {...register('mark_reviewed')} />
               I have checked this record — clear the flags
             </label>
           </div>

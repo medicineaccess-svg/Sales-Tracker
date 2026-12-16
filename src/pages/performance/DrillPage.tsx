@@ -243,7 +243,7 @@ export function DrillPage() {
           <ErrorState message={friendlyError(error)} onRetry={() => refetch()} />
         </Card>
       ) : isLoading || !model || !ctx ? (
-        <Skeleton className="h-96 rounded-2xl" />
+        <Skeleton className="h-96 rounded-xl" />
       ) : (
         <>
           <div className="no-print mb-4 flex flex-wrap items-center gap-3">

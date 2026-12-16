@@ -27,7 +27,7 @@ export function DepartmentSelector({ open, onOpenChange }: { open: boolean; onOp
     <Modal open={open} onOpenChange={onOpenChange} title="Select department" description="Choose the department workspace to open." size="lg">
       <div className="grid gap-4 sm:grid-cols-3">
         {isLoading &&
-          [0, 1, 2].map((i) => <Skeleton key={i} className="h-44 rounded-2xl" />)}
+          [0, 1, 2].map((i) => <Skeleton key={i} className="h-44 rounded-xl" />)}
         {data?.map((d, i) => {
           const Icon = ICONS[d.code] ?? Pill;
           const active = d.status === 'active';
@@ -45,7 +45,7 @@ export function DepartmentSelector({ open, onOpenChange }: { open: boolean; onOp
               whileHover={allowed && !reduce ? { y: -4, rotateX: 2, rotateY: -2 } : undefined}
               style={{ transformPerspective: 800 }}
               className={cn(
-                'group relative flex h-full flex-col rounded-2xl border p-5 text-left transition-shadow',
+                'group relative flex h-full flex-col rounded-xl border p-5 text-left transition-shadow',
                 active ? 'border-brand/30 bg-gradient-to-br from-card to-brand-50 hover:border-accent/60 hover:shadow-lift' : 'border-line bg-surface/60',
                 current && 'ring-2 ring-accent ring-offset-2 ring-offset-card',
                 !allowed && 'cursor-not-allowed opacity-60',

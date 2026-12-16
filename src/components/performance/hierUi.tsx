@@ -184,7 +184,7 @@ export function HierFilterBar({
   const lbl = 'mb-1 block text-[11px] font-medium uppercase tracking-wide text-muted';
   const active = KEYS.filter((k) => params[k] !== undefined).length;
   return (
-    <div className="no-print mb-5 rounded-2xl border border-line/70 bg-card p-4 shadow-card">
+    <div className="no-print mb-5 rounded-xl border border-line/70 bg-card p-4 shadow-card">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {has('fy') && (
           <label>
@@ -318,7 +318,7 @@ export function LastRefresh({ model, isFetching, onRefresh }: { model: HierModel
 
 export function StatTile({ label, value, sub, title }: { label: string; value: ReactNode; sub?: ReactNode; title?: string }) {
   return (
-    <div title={title} className="min-w-0 rounded-2xl border border-line/70 bg-card p-4 shadow-card">
+    <div title={title} className="min-w-0 rounded-xl border border-line/70 bg-card p-4 shadow-card">
       <p className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</p>
       <div className="tabular mt-1 truncate text-xl font-bold tracking-tight text-navy">{value}</div>
       {sub && <div className="mt-0.5 truncate text-xs text-muted">{sub}</div>}
@@ -367,12 +367,12 @@ export function preamble(model: HierModel, params: HierParams, title: string): s
 // Charts
 // ---------------------------------------------------------------------------
 
-const AXIS = { fontSize: 11, fill: '#55606c' };
-const MONTH_TICK = { fontSize: 10, fill: '#55606c' };
+const AXIS = { fontSize: 11, fill: '#64748b' };
+const MONTH_TICK = { fontSize: 10, fill: '#64748b' };
 /** Every month is labelled ("Nov"); the year is in the chart title and tooltip, so all 12 fit. */
 const shortMonth = (label: string) => String(label).split(' ')[0];
-const GRID = '#ece6db';
-const CURSOR = 'rgba(34,97,146,0.07)';
+const GRID = '#edf1f7';
+const CURSOR = 'rgba(37,99,235,0.06)';
 const compact = (v: number) => new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(v);
 
 function Tip({ title, rows }: { title: string; rows: [string, string][] }) {
@@ -437,7 +437,7 @@ export function MonthlyBarChart({ months, values, upTo, onSelect }: { months: st
           {data.map((d) => (
             <Cell key={d.month} fill={d.tag === 'Highest' ? SERIES[1] : SERIES[0]} />
           ))}
-          <LabelList dataKey="tag" position="top" style={{ fontSize: 10, fill: '#55606c' }} />
+          <LabelList dataKey="tag" position="top" style={{ fontSize: 10, fill: '#64748b' }} />
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -456,7 +456,7 @@ export function MonthlyTrendChart({ months, values, upTo }: { months: string[]; 
         <CartesianGrid stroke={GRID} vertical={false} />
         <XAxis dataKey="label" tick={MONTH_TICK} tickLine={false} axisLine={{ stroke: GRID }} interval={0} tickFormatter={shortMonth} />
         <YAxis tick={AXIS} tickLine={false} axisLine={false} tickFormatter={compact} width={52} />
-        <ReferenceLine y={avg} stroke="#55606c" strokeDasharray="4 4" label={{ value: `Average ${formatInrShort(avg)}`, position: 'insideTopRight', fontSize: 10, fill: '#55606c' }} />
+        <ReferenceLine y={avg} stroke="#64748b" strokeDasharray="4 4" label={{ value: `Average ${formatInrShort(avg)}`, position: 'insideTopRight', fontSize: 10, fill: '#64748b' }} />
         <Tooltip
           content={({ active, payload }) => {
             if (!active || !payload?.length) return null;
@@ -464,7 +464,7 @@ export function MonthlyTrendChart({ months, values, upTo }: { months: string[]; 
             return <Tip title={monthLabel(d.month, true)} rows={[['Sales', fmtInr(d.value)], ['vs previous month', growthText(d.growth)]]} />;
           }}
         />
-        <Line dataKey="value" stroke={SERIES[0]} strokeWidth={2} dot={{ r: 4, fill: SERIES[0], stroke: '#fbfaf7', strokeWidth: 2 }} connectNulls={false} animationDuration={700} />
+        <Line dataKey="value" stroke={SERIES[0]} strokeWidth={2} dot={{ r: 4, fill: SERIES[0], stroke: '#ffffff', strokeWidth: 2 }} connectNulls={false} animationDuration={700} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -504,7 +504,7 @@ export function ComparisonBars({ items, onSelect, color = SERIES[0] }: { items: 
           cursor={onSelect ? 'pointer' : undefined}
           onClick={onSelect ? (d) => onSelect((d as unknown as { payload: BarItem }).payload.key) : undefined}
         >
-          <LabelList dataKey="value" position="right" formatter={(v) => formatInrShort(Number(v))} style={{ fontSize: 10, fill: '#1e2a36' }} />
+          <LabelList dataKey="value" position="right" formatter={(v) => formatInrShort(Number(v))} style={{ fontSize: 10, fill: '#172033' }} />
         </Bar>
       </BarChart>
     </ResponsiveContainer>
