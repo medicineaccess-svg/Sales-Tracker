@@ -22,6 +22,7 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage').then((m) => ({ defa
 const PerformancePage = lazy(() => import('@/pages/performance/PerformancePage').then((m) => ({ default: m.PerformancePage })));
 const DrillPage = lazy(() => import('@/pages/performance/DrillPage').then((m) => ({ default: m.DrillPage })));
 const MonthlyReportPage = lazy(() => import('@/pages/performance/MonthlyReportPage').then((m) => ({ default: m.MonthlyReportPage })));
+const SalesDashboardTestPage = lazy(() => import('@/pages/SalesDashboardTestPage').then((m) => ({ default: m.SalesDashboardTestPage })));
 const DepartmentPage = lazy(() => import('@/pages/DepartmentPage').then((m) => ({ default: m.DepartmentPage })));
 
 function PageFallback() {
@@ -71,6 +72,7 @@ export default function App() {
         <Route index element={<HomeRedirect />} />
         <Route path="overview" element={page(<OverviewPage />)} />
         <Route path="dashboard" element={npp(<DashboardPage />)} />
+        <Route path="sales-dashboard-test" element={npp(<SalesDashboardTestPage />)} />
         <Route path="performance" element={npp(<PerformancePage />)} />
         <Route path="performance/drill" element={npp(<DrillPage />)} />
         <Route path="performance/report" element={npp(<MonthlyReportPage />)} />

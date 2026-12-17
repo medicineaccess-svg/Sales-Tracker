@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  PieChart,
   Building2,
   ClipboardList,
   FileSpreadsheet,
@@ -25,6 +26,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Overview', to: '/overview', icon: LayoutDashboard },
   { label: 'Sales Dashboard', to: '/dashboard', icon: BarChart3 },
+  { label: 'Sales Dashboard (Test)', to: '/sales-dashboard-test', icon: PieChart },
   { label: 'Sales Performance', to: '/performance', icon: Target },
   { label: 'Department', icon: Building2, action: 'departments' },
   { label: 'NPP Sales', to: '/sales', icon: ClipboardList },
@@ -40,6 +42,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const PAGE_TITLES: Record<string, string> = {
   '/overview': 'Overview',
   '/dashboard': 'Sales Dashboard',
+  '/sales-dashboard-test': 'Sales Dashboard (Test)',
   '/departments': 'Departments',
   '/performance': 'Sales Performance',
   '/sales': 'NPP Sales',
