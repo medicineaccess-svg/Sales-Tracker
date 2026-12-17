@@ -22,7 +22,7 @@ import { formatInrShort, formatMoney, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 /*
- * Test-only "purple" sales dashboard, modelled on a slicer-style Excel dashboard.
+ * Analytics dashboard (slicer style), shown at /analytics.
  * Reads the same live data and filters as the rest of the app; it adds one page and changes nothing else.
  * There is no profit/cost column in the sheet, so the profit tiles of the reference become orders and average order value.
  */
@@ -212,9 +212,6 @@ export function SalesDashboardTestPage() {
 
   return (
     <div className="rounded-2xl bg-gradient-to-br from-[#133a58] via-[#1d557f] to-[#226192] p-3 text-white shadow-lg sm:p-5">
-      <p className="mb-3 inline-flex items-center gap-1.5 rounded-md bg-[#ef8557] px-2 py-1 text-[11px] font-bold text-[#2b1306]">
-        TEST VERSION · not on the live dashboard · live NPP sheet data
-      </p>
 
       {/* Title + slicers */}
       <div className="grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
