@@ -14,7 +14,6 @@ const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((m) => ({ 
 const SalesPage = lazy(() => import('@/pages/SalesPage').then((m) => ({ default: m.SalesPage })));
 const SyncPage = lazy(() => import('@/pages/SyncPage').then((m) => ({ default: m.SyncPage })));
 const ReportsPage = lazy(() => import('@/pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
-const AnalyticsPage = lazy(() => import('@/pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
 const AuditPage = lazy(() => import('@/pages/AuditPage').then((m) => ({ default: m.AuditPage })));
 const UsersPage = lazy(() => import('@/pages/UsersPage').then((m) => ({ default: m.UsersPage })));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
@@ -72,7 +71,7 @@ export default function App() {
         <Route index element={<HomeRedirect />} />
         <Route path="overview" element={page(<OverviewPage />)} />
         <Route path="dashboard" element={npp(<DashboardPage />)} />
-        <Route path="sales-dashboard-test" element={npp(<SalesDashboardTestPage />)} />
+        <Route path="sales-dashboard-test" element={<Navigate to="/analytics" replace />} />
         <Route path="performance" element={npp(<PerformancePage />)} />
         <Route path="performance/drill" element={npp(<DrillPage />)} />
         <Route path="performance/report" element={npp(<MonthlyReportPage />)} />
@@ -81,7 +80,7 @@ export default function App() {
         <Route path="sales" element={npp(<SalesPage />)} />
         <Route path="sync" element={npp(<SyncPage />)} />
         <Route path="reports" element={npp(<ReportsPage />)} />
-        <Route path="analytics" element={npp(<AnalyticsPage />)} />
+        <Route path="analytics" element={npp(<SalesDashboardTestPage />)} />
         <Route path="departments" element={<Navigate to="/overview" replace />} />
         <Route path="departments/:code" element={page(<DepartmentPage />)} />
         <Route path="audit" element={page(<AuditPage />)} />
