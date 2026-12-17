@@ -27,9 +27,10 @@ import { cn } from '@/lib/utils';
  * There is no profit/cost column in the sheet, so the profit tiles of the reference become orders and average order value.
  */
 
-const YELLOW = '#ffd54a';
-const PIE = ['#d0202e', '#f5b800', '#22b04b', '#1f6fd1', '#9ca3af'];
-const TREE = ['#1f6fd1', '#d0202e', '#f5b800', '#22b04b', '#0ea5a4', '#ec4899', '#f97316', '#64748b'];
+// Brand palette (same as the app: sidebar blue #226192, accent orange #EF8557)
+const YELLOW = '#f6a782'; // light brand orange for labels on blue (AA for bold text)
+const PIE = ['#ef8557', '#5d9be0', '#1f9e86', '#c98a00', '#a78bdb'];
+const TREE = ['#ef8557', '#5d9be0', '#1f9e86', '#c98a00', '#7652c7', '#b4532b', '#3f86c4', '#8f8a80'];
 const MONTHS = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
 
 type Channel = NonNullable<SalesFilters['channel']>;
@@ -50,7 +51,7 @@ function Panel({ title, icon: Icon, children, className, right }: { title?: stri
   return (
     <section
       className={cn(
-        'min-w-0 rounded-xl border border-white/15 bg-white/[0.07] p-3 shadow-[0_8px_24px_-12px_rgba(20,0,60,0.6)] backdrop-blur-sm sm:p-4',
+        'min-w-0 rounded-xl border border-white/15 bg-white/[0.07] p-3 shadow-[0_8px_24px_-12px_rgba(8,24,40,0.6)] backdrop-blur-sm sm:p-4',
         className,
       )}
     >
@@ -77,7 +78,7 @@ function SlicerButton({ active, children, onClick, disabled, title }: { active: 
       title={title}
       className={cn(
         'truncate rounded-[4px] border px-2 py-[3px] text-left text-[11px] font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40',
-        active ? 'border-[#f08080] bg-[#f08080] text-[#3b0a0a]' : 'border-white bg-white text-[#2d1457] hover:bg-[#fff3c4]',
+        active ? 'border-[#ef8557] bg-[#ef8557] text-[#2b1306]' : 'border-white bg-white text-[#133a58] hover:bg-[#fdf0ea]',
       )}
     >
       {children}
@@ -121,7 +122,7 @@ function Kpi({ label, value, sub, icon: Icon, loading }: { label: string; value:
 function Ribbon({ title, name, value, sub, icon: Icon, loading }: { title: string; name: string; value: string; sub?: string; icon: typeof Trophy; loading?: boolean }) {
   return (
     <div
-      className="relative flex min-h-[190px] flex-col items-center bg-gradient-to-b from-[#7b3fd0] to-[#5b2aa6] px-3 pb-10 pt-3 text-center shadow-lg"
+      className="relative flex min-h-[190px] flex-col items-center bg-gradient-to-b from-[#2f74aa] to-[#194a6f] px-3 pb-10 pt-3 text-center shadow-lg"
       style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%)' }}
     >
       <div className="flex w-full flex-1 flex-col items-center rounded-sm border border-dashed border-white/50 px-2 pb-6 pt-2">
@@ -139,7 +140,7 @@ function Ribbon({ title, name, value, sub, icon: Icon, loading }: { title: strin
   );
 }
 
-const tipBox = 'rounded-md border border-white/20 bg-[#2a1052]/95 px-3 py-2 text-xs text-white shadow-lg';
+const tipBox = 'rounded-md border border-white/20 bg-[#133a58]/95 px-3 py-2 text-xs text-white shadow-lg';
 
 function Empty({ text = 'No sales for this selection' }: { text?: string }) {
   return <div className="flex h-full min-h-24 items-center justify-center text-xs text-white/60">{text}</div>;
@@ -210,8 +211,8 @@ export function SalesDashboardTestPage() {
   const period = month ? `${MONTHS[(Number(month.slice(5)) + 8) % 12]} ${month.slice(0, 4)}` : fy;
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-[#4b1a94] via-[#6a2fb0] to-[#8f52d8] p-3 text-white shadow-lg sm:p-5">
-      <p className="mb-3 inline-flex items-center gap-1.5 rounded-md bg-[#ffd54a] px-2 py-1 text-[11px] font-bold text-[#3b2400]">
+    <div className="rounded-2xl bg-gradient-to-br from-[#133a58] via-[#1d557f] to-[#226192] p-3 text-white shadow-lg sm:p-5">
+      <p className="mb-3 inline-flex items-center gap-1.5 rounded-md bg-[#ef8557] px-2 py-1 text-[11px] font-bold text-[#2b1306]">
         TEST VERSION · not on the live dashboard · live NPP sheet data
       </p>
 
@@ -304,8 +305,8 @@ export function SalesDashboardTestPage() {
                   <BarChart data={monthly} margin={{ top: 6, right: 4, left: -6, bottom: 0 }}>
                     <defs>
                       <linearGradient id="pdBar" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#8b0f1d" />
-                        <stop offset="100%" stopColor="#e2364a" />
+                        <stop offset="0%" stopColor="#c85a2c" />
+                        <stop offset="100%" stopColor="#f6a782" />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke="rgba(255,255,255,0.12)" vertical={false} />
@@ -343,7 +344,7 @@ export function SalesDashboardTestPage() {
                 return (
                   <div key={p.key} className="grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_3.4rem] items-center gap-2 text-[11px]" title={`${p.key}: ${formatMoney(p.inr_value, 'INR')} · ${p.records} orders`}>
                     <span className="truncate font-semibold text-white">{p.key}</span>
-                    <span className="block h-3.5 rounded-r-sm bg-gradient-to-r from-[#fde2e4] to-[#a3121f]" style={{ width: `${Math.max(3, w)}%` }} />
+                    <span className="block h-3.5 rounded-r-sm bg-gradient-to-r from-[#fbdccd] to-[#e5703e]" style={{ width: `${Math.max(3, w)}%` }} />
                     <span className="tabular whitespace-nowrap text-right font-semibold text-white">{formatInrShort(p.inr_value)}</span>
                   </div>
                 );
@@ -369,8 +370,8 @@ export function SalesDashboardTestPage() {
                   <AreaChart data={dailyPoints} margin={{ top: 8, right: 8, left: -6, bottom: 0 }}>
                     <defs>
                       <linearGradient id="pdArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#a3121f" stopOpacity={0.95} />
-                        <stop offset="100%" stopColor="#fde2e4" stopOpacity={0.9} />
+                        <stop offset="0%" stopColor="#ef8557" stopOpacity={0.9} />
+                        <stop offset="100%" stopColor="#ef8557" stopOpacity={0.08} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke="rgba(255,255,255,0.12)" vertical={false} />
@@ -386,7 +387,7 @@ export function SalesDashboardTestPage() {
                         ) : null
                       }
                     />
-                    <Area type="linear" dataKey="inr" stroke="#7a0c17" strokeWidth={1.5} fill="url(#pdArea)" />
+                    <Area type="linear" dataKey="inr" stroke="#f6a782" strokeWidth={1.75} fill="url(#pdArea)" />
                   </AreaChart>
                 </ResponsiveContainer>
               )}
@@ -407,7 +408,7 @@ export function SalesDashboardTestPage() {
                 <Empty text={loading ? 'Loading…' : undefined} />
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <Treemap data={managers} dataKey="size" nameKey="name" stroke="#5b2aa6" isAnimationActive={false} content={<TreeCell />}>
+                  <Treemap data={managers} dataKey="size" nameKey="name" stroke="#194a6f" isAnimationActive={false} content={<TreeCell />}>
                     <Tooltip
                       content={({ active, payload }) =>
                         active && payload?.length ? (
@@ -435,7 +436,7 @@ export function SalesDashboardTestPage() {
               setChannel(undefined);
               setZone(undefined);
             }}
-            className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-bold text-[#4b1a94] hover:bg-[#fff3c4]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-bold text-[#133a58] hover:bg-[#fdf0ea]"
           >
             <FilterX className="h-3.5 w-3.5" /> Clear all filters
           </button>
@@ -453,7 +454,7 @@ function Donut({ rows, total, selected, onSelect }: { rows: { key: string; name:
       <div className="h-48">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={rows} dataKey="value" nameKey="name" innerRadius="42%" outerRadius="88%" stroke="#5b2aa6" strokeWidth={2} isAnimationActive={false} onClick={(d) => onSelect((d as { key: string }).key)} cursor="pointer"
+            <Pie data={rows} dataKey="value" nameKey="name" innerRadius="42%" outerRadius="88%" stroke="#194a6f" strokeWidth={2} isAnimationActive={false} onClick={(d) => onSelect((d as { key: string }).key)} cursor="pointer"
               label={DonutLabel} labelLine={false}
             >
               {rows.map((r, i) => (
@@ -503,7 +504,7 @@ function TreeCell(props: { x?: number; y?: number; width?: number; height?: numb
   if (depth !== 1) return null;
   return (
     <g>
-      <rect x={x} y={y} width={width} height={height} fill={fill} stroke="#5b2aa6" strokeWidth={2} />
+      <rect x={x} y={y} width={width} height={height} fill={fill} stroke="#194a6f" strokeWidth={2} />
       {width > 50 && height > 30 && (
         <>
           <text x={x + 6} y={y + height - 22} fill="#fff" stroke="none" fontSize={11} fontWeight={600}>
